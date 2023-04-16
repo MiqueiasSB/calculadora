@@ -1,7 +1,11 @@
-<div>
+<div x-data="">
     <div class="form-group">
         <fieldset>
-          <input class="form-control form-control-lg py-3 text-end fs-2" id="readOnlyInput" type="text" placeholder="1+2" readonly="">
+          <div class="form-control form-control-lg pb-3 pt-1 text-end fs-2">
+            <span class="fs-6" id="conta">1 + 2</span>
+            <br>
+            <span id="resultado" x-text="monitor"></span>
+          </div>
         </fieldset>
       </div>
 </div>
