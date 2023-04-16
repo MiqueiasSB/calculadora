@@ -8,7 +8,7 @@
     <x-btn type='light' value="7"></x-btn>
     <x-btn type='light' value="8"></x-btn>
     <x-btn type='light' value="9"></x-btn>
-    <x-btn type='outline-dark' value="X"></x-btn>
+    <x-btn type='outline-dark' value="×"></x-btn>
     
     <x-btn type='light' value="4"></x-btn>
     <x-btn type='light' value="5"></x-btn>
