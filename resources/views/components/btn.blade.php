@@ -3,9 +3,8 @@
     @if(is_numeric($value) || $value == '.') {{--Apenas Numeros e o ponto--}}
 
         <button {{ $attributes->merge(['class' => 'btn btn-'.$type.' w-100']) }} 
-                @click="monitor != '0' ?
-                    monitor = monitor + '{{$value}}' 
-                    : monitor = '{{$value}}'">
+            
+                @click="monitor = mascara(monitor, '{{$value}}')">
 
                 {{$value}}
         </button>
