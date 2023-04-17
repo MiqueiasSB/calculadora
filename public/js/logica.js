@@ -98,7 +98,7 @@ function atributos(monitor, conta, res, btn){
 
         if (monitor == '0') {
             if (btn == '.') {
-                return '0.';
+                monitor = '0.';
             }else{
                 monitor = btn;
             }
@@ -144,20 +144,33 @@ function atributos(monitor, conta, res, btn){
     //Operaçoes aritimeticas
     if(btn == '+' || btn == '-' || btn == '/' || btn == 'x' ){
 
-        if(conta != ''){
+        
+        if(conta.indexOf("=") != -1){
+
+            conta = monitor +' '+btn;
+
+        }else if(conta != ''){
+
             conta = conta +' '+monitor;
             monitor = eval(conta.replace('x', '*'));
             conta = monitor +' '+btn;
 
-            res = true;
-
+    
         }else{
             conta = monitor+' '+btn;
             
         }
 
-      
+        res = true;
 
+    }
+
+    if(btn == '=' && conta.indexOf("=") == -1){
+        conta = conta +' '+monitor;
+        monitor = eval(conta.replace('x', '*'));
+        conta = conta+' '+btn;
+
+        res = true;
     }
 
     if(btn == 'AC'){
@@ -165,6 +178,28 @@ function atributos(monitor, conta, res, btn){
         conta = ''
         res = false
     }
+
+    if(btn == 'backspace'){
+        if(res){
+            conta = '';
+        }else{
+            monitor = monitor.substring(0, monitor.length - 1);
+        }
+       
+               
+        if(monitor == ''){
+            monitor = '0';
+        }
+    }
+
+    if(btn == '+/-'){
+        monitor = monitor * -1;
+    }
+    if(btn == '%'){
+        monitor = monitor/100;
+    }
+
+
     return {
         'monitor': monitor,
         'conta': conta, 
