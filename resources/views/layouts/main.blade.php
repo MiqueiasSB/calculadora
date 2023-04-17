@@ -7,6 +7,8 @@
 
     <title>@yield('titulo')</title>
 
+    <!-- Ícone em formato .png -->
+	<link rel="icon" href="{{asset('img/icone.png')}}" type="image/png">
 
     <script src="https://code.jquery.com/jquery-3.6.4.slim.min.js"
     integrity="sha256-a2yjHM4jnF9f54xUQakjZGaqYs/V1CYvWpoqZzC2/Bw=" crossorigin="anonymous"></script>

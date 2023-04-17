@@ -3,29 +3,32 @@ function capturebtns() {
 
     $(document).on('keydown', (event) => {
         const key = event.key;
-        console.log(key)
 
       switch (key) {
-        case ' ': $("#btn_AC").trigger('click');
-        case '.': $("#btn_ponto").trigger('click');
+        //case ' ': $("#btn_AC").trigger('click');
+        case '.': $("#btn_ponto").trigger('click'); break
         
-        case 'Backspace': $("#btn_Backspace").trigger('click');
+        case 'Backspace': $("#btn_Backspace").trigger('click'); break
           
-        case '+': $("#btn_sum").trigger('click');
-        case '-': $("#btn_sub").trigger('click');
-        case '/': $("#btn_div").trigger('click');
-        case 'x': $("#btn_mult").trigger('click');
-        case '=': $("#btn_equal").trigger('click');
+        case '+': $("#btn_sum").trigger('click'); break
+        case '-': $("#btn_sub").trigger('click'); break
+        case '/': $("#btn_div").trigger('click'); break
+        case '*': $("#btn_mult").trigger('click'); break
+
+        case '=': $("#btn_equal").trigger('click'); break
+        case 'Enter': $("#btn_equal").trigger('click'); break
+
+        case ' ': $("#btn_AC    ").trigger('click'); break
+
 
         
 
       }
+      if(!isNaN(key) && key != '*'){
 
-        if(!isNaN(key)){
           $("#btn_"+key).trigger('click');
         }
        
-        return key;
     });
 
 }
