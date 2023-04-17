@@ -1,36 +1,51 @@
 capturebtns()
+
 function capturebtns() {
 
     $(document).on('keydown', (event) => {
         const key = event.key;
 
-      switch (key) {
-        //case ' ': $("#btn_AC").trigger('click');
-        case '.': $("#btn_ponto").trigger('click'); break
-        
-        case 'Backspace': $("#btn_Backspace").trigger('click'); break
-          
-        case '+': $("#btn_sum").trigger('click'); break
-        case '-': $("#btn_sub").trigger('click'); break
-        case '/': $("#btn_div").trigger('click'); break
-        case '*': $("#btn_mult").trigger('click'); break
+        switch (key) {
+            //case ' ': $("#btn_AC").trigger('click');
+            case '.':
+                $("#btn_ponto").trigger('click');
+                break
 
-        case '=': $("#btn_equal").trigger('click'); break
-        case 'Enter': $("#btn_equal").trigger('click'); break
+            case 'Backspace':
+                $("#btn_Backspace").trigger('click');
+                break
 
-        case ' ': $("#btn_AC    ").trigger('click'); break
+            case '+':
+                $("#btn_sum").trigger('click');
+                break
+            case '-':
+                $("#btn_sub").trigger('click');
+                break
+            case '/':
+                $("#btn_div").trigger('click');
+                break
+            case '*':
+                $("#btn_mult").trigger('click');
+                break
 
+            case '=':
+                $("#btn_equal").trigger('click');
+                break
+            case 'Enter':
+                $("#btn_equal").trigger('click');
+                break
 
-        
+            case ' ':
+                $("#btn_AC    ").trigger('click');
+                break
 
-      }
-      if(!isNaN(key) && key != '*'){
-
-          $("#btn_"+key).trigger('click');
         }
-       
-    });
+        if (!isNaN(key) && key != '*') {
 
+            $("#btn_" + key).trigger('click');
+        }
+
+    });
 }
 
 function mascara(monitor, key) {
@@ -94,21 +109,20 @@ function mascara(monitor, key) {
 
 }
 
-function atributos(monitor, conta, res, btn){
-
+function atributos(monitor, conta, res, btn) {
     //Para numeros e o ponto
-    if(!isNaN(btn) || btn == '.'){
+    if (!isNaN(btn) || btn == '.') {
 
         if (monitor == '0') {
             if (btn == '.') {
                 monitor = '0.';
-            }else{
+            } else {
                 monitor = btn;
             }
-    
-        
+
+
         } else {
-    
+
             let numero = '';
 
             /*
@@ -117,18 +131,18 @@ function atributos(monitor, conta, res, btn){
                 Se for a resposta então ao digitar ele vai substituir o valor
                 Se não encrementa normalmente
             */
-            if(res){
+            if (res) {
                 numero = btn
                 res = false
-            }else{
+            } else {
                 numero = monitor + btn
             }
-            
-    
+
+
             // Conta o número de ocorrências do caractere '.'
             const countDots = numero.split('.').length - 1;
             let firstDotIndex = numero.indexOf('.');
-    
+
             // Se há mais de um ponto, remove os pontos extras
             if (countDots > 1) {
                 const lastDotIndex = numero.lastIndexOf('.');
@@ -136,76 +150,79 @@ function atributos(monitor, conta, res, btn){
                     numero = numero.slice(0, lastDotIndex) + numero.slice(lastDotIndex + 1);
                 }
             }
-    
-           
             monitor = numero;
-           
-           
+
         }
     }
 
     //Operaçoes aritimeticas
-    if(btn == '+' || btn == '-' || btn == '/' || btn == 'x' ){
+    if (btn == '+' || btn == '-' || btn == '/' || btn == 'x') {
 
-        
-        if(conta.indexOf("=") != -1){
+        if (Math.sign(monitor) == -1 && conta != '') {
 
-            conta = monitor +' '+btn;
-
-        }else if(conta != ''){
-
-            conta = conta +' '+monitor;
-            monitor = eval(conta.replace('x', '*'));
-            conta = monitor +' '+btn;
-
-    
-        }else{
-            conta = monitor+' '+btn;
-            
         }
 
-        res = true;
+        if (conta.indexOf("=") != -1) {
 
+            conta = monitor + ' ' + btn;
+
+        } else if (conta != '') {
+
+            conta = conta + ' ' + monitor;
+            monitor = eval(conta.replace('x', '*'));
+            conta = monitor + ' ' + btn;
+
+
+        } else {
+           
+            conta = monitor + ' ' + btn;
+            
+        }
+        res = true;
     }
 
-    if(btn == '=' && conta.indexOf("=") == -1){
-        conta = conta +' '+monitor;
+    if (btn == '=' && conta.indexOf("=") == -1) {
+        if (Math.sign(monitor) == -1) {
+            //Se  o o numero for negativo fica em parenteses
+            conta = conta+' (' + monitor + ') ';
+        } else {
+            conta = conta + ' ' + monitor;
+        }
         monitor = eval(conta.replace('x', '*'));
-        conta = conta+' '+btn;
+        conta = conta + ' ' + btn;
 
         res = true;
     }
 
-    if(btn == 'AC'){
+    if (btn == 'AC') {
         monitor = 0
         conta = ''
         res = false
     }
 
-    if(btn == 'backspace'){
-        if(res){
+    if (btn == 'backspace') {
+        if (res) {
             conta = '';
-        }else{
+        } else {
             monitor = monitor.substring(0, monitor.length - 1);
         }
-       
-               
-        if(monitor == ''){
+
+
+        if (monitor == '') {
             monitor = '0';
         }
     }
 
-    if(btn == '+/-'){
+    if (btn == '+/-') {
         monitor = monitor * -1;
     }
-    if(btn == '%'){
-        monitor = monitor/100;
+    if (btn == '%') {
+        monitor = monitor / 100;
     }
-
 
     return {
         'monitor': monitor,
-        'conta': conta, 
+        'conta': conta,
         'res': res
     }
 }
