@@ -1,5 +1,5 @@
-captureKeys()
-function captureKeys() {
+capturebtns()
+function capturebtns() {
 
     $(document).on('keydown', (event) => {
         const key = event.key;
@@ -89,4 +89,85 @@ function mascara(monitor, key) {
     }
 
 
+}
+
+function atributos(monitor, conta, res, btn){
+
+    //Para numeros e o ponto
+    if(!isNaN(btn) || btn == '.'){
+
+        if (monitor == '0') {
+            if (btn == '.') {
+                return '0.';
+            }else{
+                monitor = btn;
+            }
+    
+        
+        } else {
+    
+            let numero = '';
+
+            /*
+                Res é respnsavel por verificar se o valor que está no monitor
+                é a resposta ou o numero digitado pelo user.
+                Se for a resposta então ao digitar ele vai substituir o valor
+                Se não encrementa normalmente
+            */
+            if(res){
+                numero = btn
+                res = false
+            }else{
+                numero = monitor + btn
+            }
+            
+    
+            // Conta o número de ocorrências do caractere '.'
+            const countDots = numero.split('.').length - 1;
+            let firstDotIndex = numero.indexOf('.');
+    
+            // Se há mais de um ponto, remove os pontos extras
+            if (countDots > 1) {
+                const lastDotIndex = numero.lastIndexOf('.');
+                if (firstDotIndex !== lastDotIndex) {
+                    numero = numero.slice(0, lastDotIndex) + numero.slice(lastDotIndex + 1);
+                }
+            }
+    
+           
+            monitor = numero;
+           
+           
+        }
+    }
+
+    //Operaçoes aritimeticas
+    if(btn == '+' || btn == '-' || btn == '/' || btn == 'x' ){
+
+        if(conta != ''){
+            conta = conta +' '+monitor;
+            monitor = eval(conta.replace('x', '*'));
+            conta = monitor +' '+btn;
+
+            res = true;
+
+        }else{
+            conta = monitor+' '+btn;
+            
+        }
+
+      
+
+    }
+
+    if(btn == 'AC'){
+        monitor = 0
+        conta = ''
+        res = false
+    }
+    return {
+        'monitor': monitor,
+        'conta': conta, 
+        'res': res
+    }
 }
