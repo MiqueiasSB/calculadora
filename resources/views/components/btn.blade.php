@@ -12,7 +12,7 @@
     @else {{--Apenas Caracteres--}}
 
         <button {{ $attributes->merge(['class' => 'btn btn-'.$type.' w-100']) }} 
-            @click="console.log('{{$value}}')">
+            @click="">
 
         {{--No btn de apagar ele irá mostrar o icone de backspace e não o nome--}}
         @if($value != 'backspace')
