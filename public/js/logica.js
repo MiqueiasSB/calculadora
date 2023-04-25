@@ -2,50 +2,49 @@ capturebtns()
 
 function capturebtns() {
 
-    $(document).on('keydown', (event) => {
+    document.addEventListener('keydown', (event) => {
         const key = event.key;
-
+      
         switch (key) {
-            //case ' ': $("#btn_AC").trigger('click');
-            case '.':
-                $("#btn_ponto").trigger('click');
-                break
-
-            case 'Backspace':
-                $("#btn_Backspace").trigger('click');
-                break
-
-            case '+':
-                $("#btn_sum").trigger('click');
-                break
-            case '-':
-                $("#btn_sub").trigger('click');
-                break
-            case '/':
-                $("#btn_div").trigger('click');
-                break
-            case '*':
-                $("#btn_mult").trigger('click');
-                break
-
-            case '=':
-                $("#btn_equal").trigger('click');
-                break
-            case 'Enter':
-                $("#btn_equal").trigger('click');
-                break
-
-            case ' ':
-                $("#btn_AC    ").trigger('click');
-                break
-
+          case '.':
+            document.querySelector('#btn_ponto').click();
+            break;
+      
+          case 'Backspace':
+            document.querySelector('#btn_Backspace').click();
+            break;
+      
+          case '+':
+            document.querySelector('#btn_sum').click();
+            break;
+      
+          case '-':
+            document.querySelector('#btn_sub').click();
+            break;
+      
+          case '/':
+            document.querySelector('#btn_div').click();
+            break;
+      
+          case '*':
+            document.querySelector('#btn_mult').click();
+            break;
+      
+          case '=':
+          case 'Enter':
+            document.querySelector('#btn_equal').click();
+            break;
+      
+          case ' ':
+            document.querySelector('#btn_AC').click();
+            break;
         }
-        if (!isNaN(key) && key != '*') {
-
-            $("#btn_" + key).trigger('click');
+      
+        if (!isNaN(key) && key !== '*') {
+          document.querySelector(`#btn_${key}`).click();
         }
-
     });
+      
 }
 
 function mascara(monitor, key) {
@@ -75,34 +74,6 @@ function mascara(monitor, key) {
         }
 
         return numero;
-        /*
-        if (firstDotIndex < 0) {
-            firstDotIndex = numero.length;
-            //Se não existe ponto então posso utilizar o tamanho da variavel interira
-        }
-
-
-        let spaceCount = numero.split(' ').length -1 ;
-        console.log(spaceCount);
-        // Converte a string em um array de caracteres
-        var chars = numero.split('');
-
-        // Inverte o array para facilitar a adição de espaços
-        chars.reverse();
-
-        // Percorre o array adicionando espaços a cada três elementos
-        for (var i = 3; i < chars.length; i += 4) {
-            chars.splice((i), spaceCount, ' ');
-        }
-
-        // Reverte o array de volta para a ordem original
-        chars.reverse();
-
-        // Retorna a string com espaços adicionados
-        return chars.join('');
-*/
-
-
 
     }
 
@@ -158,10 +129,6 @@ function atributos(monitor, conta, res, btn) {
     //Operaçoes aritimeticas
     if (btn == '+' || btn == '-' || btn == '/' || btn == 'x') {
 
-        if (Math.sign(monitor) == -1 && conta != '') {
-
-        }
-
         if (conta.indexOf("=") != -1) {
 
             conta = monitor + ' ' + btn;
@@ -169,7 +136,7 @@ function atributos(monitor, conta, res, btn) {
         } else if (conta != '') {
 
             conta = conta + ' ' + monitor;
-            monitor = eval(conta.replace('x', '*'));
+            monitor = eval(conta.replace('x', '*')).toFixed(4).replace(/\.?0+$/, '');
             conta = monitor + ' ' + btn;
 
 
@@ -188,7 +155,7 @@ function atributos(monitor, conta, res, btn) {
         } else {
             conta = conta + ' ' + monitor;
         }
-        monitor = eval(conta.replace('x', '*'));
+        monitor = eval(conta.replace('x', '*')).toFixed(4).replace(/\.?0+$/, '');
         conta = conta + ' ' + btn;
 
         res = true;
@@ -219,6 +186,7 @@ function atributos(monitor, conta, res, btn) {
     if (btn == '%') {
         monitor = monitor / 100;
     }
+
 
     return {
         'monitor': monitor,
